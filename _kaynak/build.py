@@ -124,7 +124,7 @@ def footer(p):
   </div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/{WA}?text=Merhaba%2C%20vize%20ba%C5%9Fvurusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">{WA_SVG}</a>
-<script src="{p}assets/js/main.js" defer></script>'''
+<script src="{p}assets/js/main.js?v=3" defer></script>'''
 
 VISA_OPTIONS = ["İngiltere – Turistik / Ziyaret","İngiltere – İş / Ticari","İngiltere – Aile / Eş","İngiltere – Öğrenci",
                 "Amerika – B1/B2 Turistik / İş","Amerika – Öğrenci (F/J)","Amerika – Göçmen / Aile",
