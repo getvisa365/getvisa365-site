@@ -404,7 +404,7 @@ def contact_body(p, c):
     <div class="contact-cards">
       <div class="ccard"><div class="ic">{ico("phone")}</div><div><h3>Telefon</h3><p><a href="tel:{c["PHONE_TEL"]}">{c["PHONE_DISPLAY"]}</a></p></div></div>
       <div class="ccard"><div class="ic" style="background:#E7F6EE;color:#1FAF5A">{ico("chat")}</div><div><h3>WhatsApp</h3><p><a href="https://wa.me/{c["WA"]}" target="_blank" rel="noopener">WhatsApp üzerinden yazın</a></p></div></div>
-      <div class="ccard"><div class="ic">{ico("mail")}</div><div><h3>E-posta</h3><p><a href="mailto:{c["EMAIL"]}">{c["EMAIL"]}</a></p></div></div>
+      {f'<div class="ccard"><div class="ic">{ico("mail")}</div><div><h3>E-posta</h3><p><a href="mailto:{c["EMAIL"]}">{c["EMAIL"]}</a></p></div></div>' if c["EMAIL"] else ""}
       <div class="ccard"><div class="ic">{ico("pin")}</div><div><h3>Adres</h3><p>{c["ADDRESS_LINE"]}<br>{c["ADDRESS_CITY"]}</p></div></div>
       <div class="ccard"><div class="ic">{ico("clock")}</div><div><h3>Çalışma saatleri</h3><p>{c["HOURS"]}</p></div></div>
     </div>
@@ -427,7 +427,7 @@ def kvkk_html(p, c):
 <p>Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, veri sorumlusu sıfatıyla getvisa365 ("Firma") tarafından kişisel verilerinizin hangi amaçlarla ve nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.</p>
 
 <h2>1. Veri sorumlusu</h2>
-<p>getvisa365 – {c["ADDRESS_LINE"]}, {c["ADDRESS_CITY"]}<br>E-posta: {c["EMAIL"]} · Telefon: {c["PHONE_DISPLAY"]}</p>
+<p>getvisa365 – {c["ADDRESS_LINE"]}, {c["ADDRESS_CITY"]}<br>{("E-posta: " + c["EMAIL"] + " · ") if c["EMAIL"] else ""}Telefon: {c["PHONE_DISPLAY"]}</p>
 
 <h2>2. İşlenen kişisel veriler</h2>
 {ul(["<b>Kimlik ve iletişim bilgileri:</b> ad soyad, telefon, e-posta, adres", "<b>Seyahat ve başvuru bilgileri:</b> pasaport bilgileri, seyahat tarihleri ve amacı, önceki vize geçmişi", "<b>Mesleki ve mali bilgiler:</b> çalışma durumu, işveren/şirket belgeleri, gelir ve banka bilgileri", "<b>Aile bilgileri:</b> nüfus kayıt bilgileri, evlilik ve akrabalık belgeleri", "<b>Görsel veriler:</b> vize başvurusu için gerekli biyometrik fotoğraflar", "Web sitemizdeki formlar aracılığıyla ilettiğiniz diğer bilgiler"])}
@@ -449,7 +449,7 @@ def kvkk_html(p, c):
 
 <h2>8. Haklarınız</h2>
 <p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK'da öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi suretiyle aleyhinize bir sonuç ortaya çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
-<p>Taleplerinizi yukarıdaki adrese yazılı olarak veya {c["EMAIL"]} adresine e-posta ile iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
+<p>Taleplerinizi yukarıdaki adrese yazılı olarak{(" veya " + c["EMAIL"] + " adresine e-posta ile") if c["EMAIL"] else " ya da sitemizdeki iletişim formu aracılığıyla"} iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
 '''
 
 def cookie_html(p, c):

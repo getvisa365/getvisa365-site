@@ -9,7 +9,7 @@ DOMAIN = "https://getvisa365.com"
 PHONE_DISPLAY = "0538 057 06 23"
 PHONE_TEL = "+905380570623"
 WA = "905380570623"
-EMAIL = os.environ.get("GV_EMAIL", "e-posta-adresi")  # contact e-mail comes from the environment
+EMAIL = os.environ.get("GV_EMAIL", "")  # contact e-mail comes from the environment
 ADDRESS_LINE = "Ritim İstanbul, Cevizli Mah. Tansel Cad. No:64-68"
 ADDRESS_CITY = "Maltepe / İstanbul"
 HOURS = "Pazartesi – Cumartesi: 09:00 – 18:00"
@@ -87,7 +87,7 @@ def header(p, cur):
 <div class="topbar"><div class="wrap">
   <div class="tb-left">
     <a href="tel:{PHONE_TEL}">{ico("phone")}{PHONE_DISPLAY}</a>
-    <a href="mailto:{EMAIL}" class="hide-sm">{ico("mail")}{EMAIL}</a>
+    {f'<a href="mailto:{EMAIL}" class="hide-sm">{ico("mail")}{EMAIL}</a>' if EMAIL else f'<a href="https://wa.me/{WA}" class="hide-sm" target="_blank" rel="noopener">{ico("chat")}WhatsApp</a>'}
   </div>
   <span class="hide-sm">{ico("clock")}{HOURS}</span>
 </div></div>
@@ -113,7 +113,7 @@ def footer(p):
     <div><h4>Vize Türleri</h4><ul>{li(TYPE_LINKS)}</ul></div>
     <div class="contact"><h4>İletişim</h4><ul>
       <li>{ico("phone")}<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
-      <li>{ico("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
+      {f'<li>{ico("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else f'<li>{ico("chat")}<a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li>'}
       <li>{ico("pin")}<span>{ADDRESS_LINE}<br>{ADDRESS_CITY}</span></li>
       <li>{ico("clock")}<span>{HOURS}</span></li>
     </ul></div>
@@ -156,7 +156,7 @@ def org_schema():
       "name": "getvisa365",
       "description": "İngiltere, Amerika ve Schengen (Avrupa) vizeleri için profesyonel vize danışmanlık hizmeti: turistik, iş, aile birleşimi ve öğrenci vizeleri.",
       "url": DOMAIN + "/", "logo": DOMAIN + "/assets/img/logo.png", "image": DOMAIN + "/assets/img/og-image.png",
-      "telephone": PHONE_TEL, "email": EMAIL, "priceRange": "₺₺",
+      "telephone": PHONE_TEL, **({"email": EMAIL} if EMAIL else {}), "priceRange": "₺₺",
       "address": {"@type": "PostalAddress","streetAddress": "Ritim İstanbul, Cevizli Mah. Tansel Cad. No:64-68","addressLocality": "Maltepe","addressRegion": "İstanbul","postalCode": "34846","addressCountry": "TR"},
       "areaServed": {"@type": "Country", "name": "Türkiye"},
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens": "09:00","closes": "18:00"}],
