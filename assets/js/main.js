@@ -42,8 +42,11 @@
       var submit = form.querySelector('button[type=submit]');
       submit.disabled = true; submit.textContent = 'Gönderiliyor...';
       msg.className = 'form-msg';
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
       fetch(ENDPOINT, {
         method: 'POST',
+        signal: ctrl ? ctrl.signal : undefined,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -57,9 +60,9 @@
             Object.keys(data).filter(function (k) { return k[0] !== '_' && k !== 'Sayfa' && k !== 'KVKK onayı'; })
               .map(function (k) { return k + ': ' + encodeURIComponent(data[k]); }).join('%0A');
           msg.className = 'form-msg err';
-          msg.innerHTML = 'Form şu anda gönderilemedi. Talebinizi <a href="https://wa.me/' + WA + '?text=' + text + '" target="_blank" rel="noopener">WhatsApp üzerinden iletmek için tıklayın</a> ya da 0538 057 06 23 numarasını arayın.';
+          msg.innerHTML = 'Form şu anda e-posta ile iletilemedi. Bilgileriniz hazır: <a class="btn btn-wa" style="margin:10px 0 4px;width:100%" href="https://wa.me/' + WA + '?text=' + text + '" target="_blank" rel="noopener">Talebimi WhatsApp ile gönder</a>ya da 0538 057 06 23 numarasını arayın.';
         })
-        .finally(function () { submit.disabled = false; submit.textContent = 'Ücretsiz Ön Değerlendirme İste'; });
+        .finally(function () { clearTimeout(timer); submit.disabled = false; submit.textContent = 'Ücretsiz Ön Değerlendirme İste'; });
     });
   });
 })();
