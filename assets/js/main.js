@@ -1,0 +1,65 @@
+(function () {
+  // Mobile menu
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+  }
+
+  // Year
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Click-to-load map (no third-party cookies until the visitor asks)
+  document.querySelectorAll('[data-map]').forEach(function (box) {
+    box.querySelector('button').addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.className = 'map';
+      f.loading = 'lazy';
+      f.title = 'getvisa365 ofis konumu';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.src = box.getAttribute('data-map');
+      box.replaceWith(f);
+    });
+  });
+
+  // Forms -> e-mail (FormSubmit) with WhatsApp fallback
+  var ENDPOINT = 'https://formsubmit.co/ajax/getvisa365tr@gmail.com';
+  var WA = '905380570623';
+  document.querySelectorAll('form[data-lead]').forEach(function (form) {
+    var msg = form.querySelector('.form-msg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.querySelector('.hp input').value) return;
+      var data = {};
+      new FormData(form).forEach(function (v, k) { if (k !== '_honey') data[k] = v; });
+      data._subject = 'Yeni başvuru: ' + (data['Vize türü'] || '') + ' - ' + (data['Ad Soyad'] || '');
+      data._template = 'table';
+      data['Sayfa'] = location.href;
+      var submit = form.querySelector('button[type=submit]');
+      submit.disabled = true; submit.textContent = 'Gönderiliyor...';
+      msg.className = 'form-msg';
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function () {
+          msg.className = 'form-msg ok';
+          msg.textContent = 'Teşekkürler! Talebiniz bize ulaştı. Uzman danışmanımız en kısa sürede sizinle iletişime geçecek.';
+          form.reset();
+        })
+        .catch(function () {
+          var text = 'Merhaba, vize danışmanlığı almak istiyorum.%0A' +
+            Object.keys(data).filter(function (k) { return k[0] !== '_' && k !== 'Sayfa' && k !== 'KVKK onayı'; })
+              .map(function (k) { return k + ': ' + encodeURIComponent(data[k]); }).join('%0A');
+          msg.className = 'form-msg err';
+          msg.innerHTML = 'Form şu anda gönderilemedi. Talebinizi <a href="https://wa.me/' + WA + '?text=' + text + '" target="_blank" rel="noopener">WhatsApp üzerinden iletmek için tıklayın</a> ya da 0538 057 06 23 numarasını arayın.';
+        })
+        .finally(function () { submit.disabled = false; submit.textContent = 'Ücretsiz Ön Değerlendirme İste'; });
+    });
+  });
+})();

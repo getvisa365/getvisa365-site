@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0B2545"/>
+  <g transform="translate(32 32)" fill="none">
+    <g stroke="#fff" stroke-width="2.4">
+      <circle r="15"/>
+      <ellipse rx="7" ry="15"/>
+      <path d="M-15 0H15"/>
+    </g>
+    <path d="M-23 8A24 24 0 0 0 21 12" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-22 -10A24 24 0 0 1 16 -18" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
