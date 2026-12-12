@@ -48,7 +48,7 @@ def home_body(p, c):
     <p class="lead">Turistik, iş, aile birleşimi ve öğrenci vizelerinde başvuru dosyanızı uzman gözüyle hazırlıyor; formdan randevuya, mülakat hazırlığından sonuca kadar süreci sizinle birlikte yönetiyoruz.</p>
     <div class="cta">
       <a class="btn btn-gold" href="#basvuru">Ücretsiz Ön Değerlendirme</a>
-      <a class="btn btn-ghost" href="tel:{c["PHONE_TEL"]}">{ico("phone")} {c["PHONE_DISPLAY"]}</a>
+      {f'<a class="btn btn-ghost" href="tel:{c["PHONE_TEL"]}">{ico("phone")} {c["PHONE_DISPLAY"]}</a>' if c["SHOW_PHONE"] else f'<a class="btn btn-ghost" href="https://wa.me/{c["WA"]}" target="_blank" rel="noopener">{ico("chat")} WhatsApp ile Yazın</a>'}
     </div>
     <ul class="hero-checks">{checks}</ul>
   </div>
@@ -392,7 +392,7 @@ FAQ_ALL = FAQ_HOME + [
     ("İstanbul dışından hizmet alabilir miyim?", "Evet. Ön görüşme ve dosya hazırlığını telefon, WhatsApp ve e-posta üzerinden yürütebiliriz. Randevunuz size en uygun başvuru merkezinde alınır."),
     ("Ailecek başvuru yapabilir miyiz?", "Evet. Aile başvurularını birlikte planlar, mümkünse aynı gün randevu alınması için çalışırız. 18 yaş altı çocuklar için ek belgeler (ör. muvafakatname) gerekebilir."),
     ("getvisa365'in ofisi nerede?", "Ofisimiz İstanbul Anadolu yakasında, Maltepe'deki Ritim İstanbul'dadır: Cevizli Mah. Tansel Cad. No:64-68, 34846 Maltepe / İstanbul. Kartal, Kadıköy, Ataşehir ve Pendik'e yakın olduğumuz için Anadolu yakasından gelen başvuru sahipleri bize kolayca ulaşabilir."),
-    ("Çalışma saatleriniz nedir?", "Pazartesi – Cumartesi 09:00 – 18:00 saatleri arasında hizmet veriyoruz. WhatsApp hattımıza (0538 057 06 23) her zaman yazabilirsiniz; mesai saatleri dışında gelen mesajlara ilk iş günü dönüş yapıyoruz."),
+    ("Çalışma saatleriniz nedir?", "Pazartesi – Cumartesi 09:00 – 18:00 saatleri arasında hizmet veriyoruz. WhatsApp hattımıza her zaman yazabilirsiniz; mesai saatleri dışında gelen mesajlara ilk iş günü dönüş yapıyoruz."),
     ("Hangi ülkelerin vizeleri için danışmanlık veriyorsunuz?", "İngiltere, Amerika Birleşik Devletleri ve Almanya, Fransa, İtalya, Hollanda, İspanya, Yunanistan dahil tüm Schengen ülkeleri için turistik, iş (ticari), aile birleşimi ve öğrenci vizelerinde danışmanlık veriyoruz. Ayrıca vize reddi sonrası yeniden başvuru desteği sunuyoruz."),
     ("Vize danışmanlık ücretiniz ne kadar?", "Hizmet bedeli ülkeye, vize türüne ve başvuru sahibi sayısına göre değişir. Ücretsiz ön görüşmede durumunuzu dinledikten sonra hizmet bedelini ve konsolosluk harcı gibi resmi ödemeleri ayrı ayrı, yazılı olarak bildiriyoruz. Gizli ücret yoktur."),
     ("Schengen vizesine ne kadar önce başvurmalıyım?", "Schengen kurallarına göre başvuru, seyahatten en erken 6 ay, en geç 15 gün önce yapılabilir. Yaz ve bayram dönemlerinde randevu bulmak zorlaştığı için seyahatinizden 2–3 ay önce hazırlığa başlamanızı öneriyoruz."),
@@ -411,7 +411,7 @@ def contact_body(p, c):
   <div>
     <h2>Bize ulaşın</h2>
     <div class="contact-cards">
-      <div class="ccard"><div class="ic">{ico("phone")}</div><div><h3>Telefon</h3><p><a href="tel:{c["PHONE_TEL"]}">{c["PHONE_DISPLAY"]}</a></p></div></div>
+      {f'<div class="ccard"><div class="ic">{ico("phone")}</div><div><h3>Telefon</h3><p><a href="tel:{c["PHONE_TEL"]}">{c["PHONE_DISPLAY"]}</a></p></div></div>' if c["SHOW_PHONE"] else ""}
       <div class="ccard"><div class="ic" style="background:#E7F6EE;color:#1FAF5A">{ico("chat")}</div><div><h3>WhatsApp</h3><p><a href="https://wa.me/{c["WA"]}" target="_blank" rel="noopener">WhatsApp üzerinden yazın</a></p></div></div>
       {f'<div class="ccard"><div class="ic">{ico("mail")}</div><div><h3>E-posta</h3><p><a href="mailto:{c["EMAIL"]}">{c["EMAIL"]}</a></p></div></div>' if c["EMAIL"] else ""}
       <div class="ccard"><div class="ic">{ico("pin")}</div><div><h3>Adres</h3><p>{c["ADDRESS_LINE"]}<br>{c["ADDRESS_CITY"]}</p></div></div>
@@ -436,7 +436,7 @@ def kvkk_html(p, c):
 <p>Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, veri sorumlusu sıfatıyla getvisa365 ("Firma") tarafından kişisel verilerinizin hangi amaçlarla ve nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.</p>
 
 <h2>1. Veri sorumlusu</h2>
-<p>getvisa365 – {c["ADDRESS_LINE"]}, {c["ADDRESS_CITY"]}<br>{("E-posta: " + c["EMAIL"] + " · ") if c["EMAIL"] else ""}Telefon: {c["PHONE_DISPLAY"]}</p>
+<p>getvisa365 – {c["ADDRESS_LINE"]}, {c["ADDRESS_CITY"]}<br>{("E-posta: " + c["EMAIL"] + " · ") if c["EMAIL"] else ""}{("Telefon: " + c["PHONE_DISPLAY"]) if c["SHOW_PHONE"] else "WhatsApp üzerinden de ulaşabilirsiniz."}</p>
 
 <h2>2. İşlenen kişisel veriler</h2>
 {ul(["<b>Kimlik ve iletişim bilgileri:</b> ad soyad, telefon, e-posta, adres", "<b>Seyahat ve başvuru bilgileri:</b> pasaport bilgileri, seyahat tarihleri ve amacı, önceki vize geçmişi", "<b>Mesleki ve mali bilgiler:</b> çalışma durumu, işveren/şirket belgeleri, gelir ve banka bilgileri", "<b>Aile bilgileri:</b> nüfus kayıt bilgileri, evlilik ve akrabalık belgeleri", "<b>Görsel veriler:</b> vize başvurusu için gerekli biyometrik fotoğraflar", "Web sitemizdeki formlar aracılığıyla ilettiğiniz diğer bilgiler"])}

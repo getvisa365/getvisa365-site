@@ -9,6 +9,7 @@ DOMAIN = "https://getvisa365.com"
 PHONE_DISPLAY = "0538 057 06 23"
 PHONE_TEL = "+905380570623"
 WA = "905380570623"
+SHOW_PHONE = False  # telefon numarası sitede gösterilsin mi
 EMAIL = os.environ.get("GV_EMAIL", "")  # contact e-mail comes from the environment
 ADDRESS_LINE = "Ritim İstanbul, Cevizli Mah. Tansel Cad. No:64-68"
 ADDRESS_CITY = "Maltepe / İstanbul"
@@ -86,7 +87,7 @@ def header(p, cur):
     return f'''<a class="skip" href="#main">İçeriğe geç</a>
 <div class="topbar"><div class="wrap">
   <div class="tb-left">
-    <a href="tel:{PHONE_TEL}">{ico("phone")}{PHONE_DISPLAY}</a>
+    {f'<a href="tel:{PHONE_TEL}">{ico("phone")}{PHONE_DISPLAY}</a>' if SHOW_PHONE else f'<a href="https://wa.me/{WA}" target="_blank" rel="noopener">{ico("chat")}WhatsApp</a>'}
     {f'<a href="mailto:{EMAIL}" class="hide-sm">{ico("mail")}{EMAIL}</a>' if EMAIL else f'<a href="https://wa.me/{WA}" class="hide-sm" target="_blank" rel="noopener">{ico("chat")}WhatsApp</a>'}
   </div>
   <span class="hide-sm">{ico("clock")}{HOURS}</span>
@@ -112,7 +113,7 @@ def footer(p):
       <h4 style="margin-top:22px">Kurumsal</h4><ul>{li([("hakkimizda/","Hakkımızda"),("sikca-sorulan-sorular/","Sıkça Sorulan Sorular"),("iletisim/","İletişim")])}</ul></div>
     <div><h4>Vize Türleri</h4><ul>{li(TYPE_LINKS)}</ul></div>
     <div class="contact"><h4>İletişim</h4><ul>
-      <li>{ico("phone")}<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
+      {f'<li>{ico("phone")}<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>' if SHOW_PHONE else f'<li>{ico("chat")}<a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li>'}
       {f'<li>{ico("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else f'<li>{ico("chat")}<a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li>'}
       <li>{ico("pin")}<span>{ADDRESS_LINE}<br>{ADDRESS_CITY}</span></li>
       <li>{ico("clock")}<span>{HOURS}</span></li>
@@ -156,7 +157,7 @@ def org_schema():
       "name": "getvisa365",
       "description": "İngiltere, Amerika ve Schengen (Avrupa) vizeleri için profesyonel vize danışmanlık hizmeti: turistik, iş, aile birleşimi ve öğrenci vizeleri.",
       "url": DOMAIN + "/", "logo": DOMAIN + "/assets/img/logo.png", "image": DOMAIN + "/assets/img/og-image.png",
-      "telephone": PHONE_TEL, **({"email": EMAIL} if EMAIL else {}), "priceRange": "₺₺",
+      **({"telephone": PHONE_TEL} if SHOW_PHONE else {}), **({"email": EMAIL} if EMAIL else {}), "priceRange": "₺₺",
       "address": {"@type": "PostalAddress","streetAddress": "Ritim İstanbul, Cevizli Mah. Tansel Cad. No:64-68","addressLocality": "Maltepe","addressRegion": "İstanbul","postalCode": "34846","addressCountry": "TR"},
       "areaServed": {"@type": "Country", "name": "Türkiye"},
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens": "09:00","closes": "18:00"}],
@@ -227,7 +228,7 @@ def aside(p, slug, preselect):
     return f'''<aside class="aside">
   <div class="box"><h3>Ücretsiz ön değerlendirme</h3><p style="font-size:15px;color:var(--muted)">Bilgilerinizi bırakın, uzman danışmanımız sizi arasın.</p>{lead_form(p, preselect, compact=True)}</div>
   <div class="box dark"><h3>Hemen ulaşın</h3><p style="font-size:15px">{HOURS}</p>
-    <a class="btn btn-gold" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>
+    {f'<a class="btn btn-gold" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>' if SHOW_PHONE else ''}
     <a class="btn btn-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp ile Yazın</a></div>
   <div class="box"><h3>Diğer hizmetler</h3><ul>{links}</ul></div>
 </aside>'''
@@ -243,7 +244,7 @@ def write(slug, content):
 
 def build():
     ctx = dict(ico=ico, FLAGS=FLAGS, lead_form=lead_form, band=band, faq_html=faq_html, WA=WA,
-               PHONE_TEL=PHONE_TEL, PHONE_DISPLAY=PHONE_DISPLAY, EMAIL=EMAIL, HOURS=HOURS,
+               PHONE_TEL=PHONE_TEL, PHONE_DISPLAY=PHONE_DISPLAY, SHOW_PHONE=SHOW_PHONE, EMAIL=EMAIL, HOURS=HOURS,
                ADDRESS_LINE=ADDRESS_LINE, ADDRESS_CITY=ADDRESS_CITY, MAP=MAP)
     write("", page("", HOME["title"], HOME["desc"], lambda p: HOME["body"](p, ctx), [faq_schema(FAQ_HOME)]))
     urls = [("", "1.0")]
