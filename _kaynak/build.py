@@ -3,13 +3,13 @@
 import json, os, re, html, math
 from pathlib import Path
 from content import PAGES, HOME, FAQ_HOME
+from blog import POSTS
 
 ROOT = Path(__file__).resolve().parent.parent / "site"
 DOMAIN = "https://getvisa365.com"
 PHONE_DISPLAY = "0538 057 06 23"
 PHONE_TEL = "+905380570623"
 WA = "905380570623"
-SHOW_PHONE = False  # telefon numarası sitede gösterilsin mi
 EMAIL = os.environ.get("GV_EMAIL", "")  # contact e-mail comes from the environment
 ADDRESS_LINE = "Ritim İstanbul, Cevizli Mah. Tansel Cad. No:64-68"
 ADDRESS_CITY = "Maltepe / İstanbul"
@@ -79,6 +79,7 @@ def nav(p, cur):
   <div class="dd"><button type="button" aria-haspopup="true">Vize Türleri {ico("chev")}</button><div class="dd-menu">{types}</div></div>
   {a("hakkimizda/", "Hakkımızda")}
   {a("sikca-sorulan-sorular/", "SSS")}
+  {a("blog/", "Blog")}
   {a("iletisim/", "İletişim")}
   <a class="btn btn-gold" href="{p}iletisim/#basvuru" style="margin-left:8px">Ücretsiz Ön Görüşme</a>
 </nav>'''
@@ -87,7 +88,7 @@ def header(p, cur):
     return f'''<a class="skip" href="#main">İçeriğe geç</a>
 <div class="topbar"><div class="wrap">
   <div class="tb-left">
-    {f'<a href="tel:{PHONE_TEL}">{ico("phone")}{PHONE_DISPLAY}</a>' if SHOW_PHONE else f'<a href="https://wa.me/{WA}" target="_blank" rel="noopener">{ico("chat")}WhatsApp</a>'}
+    <a href="tel:{PHONE_TEL}">{ico("phone")}{PHONE_DISPLAY}</a>
     {f'<a href="mailto:{EMAIL}" class="hide-sm">{ico("mail")}{EMAIL}</a>' if EMAIL else f'<a href="https://wa.me/{WA}" class="hide-sm" target="_blank" rel="noopener">{ico("chat")}WhatsApp</a>'}
   </div>
   <span class="hide-sm">{ico("clock")}{HOURS}</span>
@@ -110,10 +111,10 @@ def footer(p):
       <p>İngiltere, Amerika ve Avrupa vizelerinde evrak hazırlığından randevuya kadar her adımda yanınızda olan profesyonel vize danışmanlık hizmeti.</p>
     </div>
     <div><h4>Ülkeler</h4><ul>{li(COUNTRY_LINKS)}</ul>
-      <h4 style="margin-top:22px">Kurumsal</h4><ul>{li([("hakkimizda/","Hakkımızda"),("sikca-sorulan-sorular/","Sıkça Sorulan Sorular"),("iletisim/","İletişim")])}</ul></div>
+      <h4 style="margin-top:22px">Kurumsal</h4><ul>{li([("hakkimizda/","Hakkımızda"),("sikca-sorulan-sorular/","Sıkça Sorulan Sorular"),("blog/","Blog"),("iletisim/","İletişim")])}</ul></div>
     <div><h4>Vize Türleri</h4><ul>{li(TYPE_LINKS)}</ul></div>
     <div class="contact"><h4>İletişim</h4><ul>
-      {f'<li>{ico("phone")}<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>' if SHOW_PHONE else f'<li>{ico("chat")}<a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li>'}
+      <li>{ico("phone")}<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
       {f'<li>{ico("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else f'<li>{ico("chat")}<a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li>'}
       <li>{ico("pin")}<span>{ADDRESS_LINE}<br>{ADDRESS_CITY}</span></li>
       <li>{ico("clock")}<span>{HOURS}</span></li>
@@ -157,7 +158,7 @@ def org_schema():
       "name": "getvisa365",
       "description": "İngiltere, Amerika ve Schengen (Avrupa) vizeleri için profesyonel vize danışmanlık hizmeti: turistik, iş, aile birleşimi ve öğrenci vizeleri.",
       "url": DOMAIN + "/", "logo": DOMAIN + "/assets/img/logo.png", "image": DOMAIN + "/assets/img/og-image.png",
-      **({"telephone": PHONE_TEL} if SHOW_PHONE else {}), **({"email": EMAIL} if EMAIL else {}), "priceRange": "₺₺",
+      "telephone": PHONE_TEL, **({"email": EMAIL} if EMAIL else {}), "priceRange": "₺₺",
       "address": {"@type": "PostalAddress","streetAddress": "Ritim İstanbul, Cevizli Mah. Tansel Cad. No:64-68","addressLocality": "Maltepe","addressRegion": "İstanbul","postalCode": "34846","addressCountry": "TR"},
       "areaServed": {"@type": "Country", "name": "Türkiye"},
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens": "09:00","closes": "18:00"}],
@@ -190,7 +191,7 @@ def page(slug, title, desc, body, schemas=(), robots="index,follow"):
 <link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
 <link rel="preload" href="{p}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{p}assets/css/style.css">
+<link rel="stylesheet" href="{p}assets/css/style.css?v=3">
 {sch}
 </head>
 <body>
@@ -228,7 +229,7 @@ def aside(p, slug, preselect):
     return f'''<aside class="aside">
   <div class="box"><h3>Ücretsiz ön değerlendirme</h3><p style="font-size:15px;color:var(--muted)">Bilgilerinizi bırakın, uzman danışmanımız sizi arasın.</p>{lead_form(p, preselect, compact=True)}</div>
   <div class="box dark"><h3>Hemen ulaşın</h3><p style="font-size:15px">{HOURS}</p>
-    {f'<a class="btn btn-gold" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>' if SHOW_PHONE else ''}
+    <a class="btn btn-gold" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE_DISPLAY}</a>
     <a class="btn btn-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp ile Yazın</a></div>
   <div class="box"><h3>Diğer hizmetler</h3><ul>{links}</ul></div>
 </aside>'''
@@ -244,7 +245,7 @@ def write(slug, content):
 
 def build():
     ctx = dict(ico=ico, FLAGS=FLAGS, lead_form=lead_form, band=band, faq_html=faq_html, WA=WA,
-               PHONE_TEL=PHONE_TEL, PHONE_DISPLAY=PHONE_DISPLAY, SHOW_PHONE=SHOW_PHONE, EMAIL=EMAIL, HOURS=HOURS,
+               PHONE_TEL=PHONE_TEL, PHONE_DISPLAY=PHONE_DISPLAY, EMAIL=EMAIL, HOURS=HOURS,
                ADDRESS_LINE=ADDRESS_LINE, ADDRESS_CITY=ADDRESS_CITY, MAP=MAP)
     write("", page("", HOME["title"], HOME["desc"], lambda p: HOME["body"](p, ctx), [faq_schema(FAQ_HOME)]))
     urls = [("", "1.0")]
@@ -269,8 +270,37 @@ def build():
         write(slug, page(slug, pg["title"], pg["desc"], body, schemas, robots=robots))
         if slug != "404.html":
             urls.append((slug, pg.get("prio", "0.8")))
+    # ---- blog
+    TR_MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
+    def trdate(d):
+        y, m, dd = d.split("-"); return f"{int(dd)} {TR_MONTHS[int(m)-1]} {y}"
+    def blog_index(p):
+        cards = "".join(f'''<article class="card"><div class="meta">{trdate(b["date"])} · {b["read"]} okuma</div><h3>{b["h1"]}</h3><p>{b["lead"]}</p><a class="more stretch" href="{p}blog/{b["slug"]}/">Yazıyı oku {ico("arrow")}</a></article>''' for b in POSTS)
+        return (phero(p, "Vize Rehberi ve Blog", "Vize başvurularında en çok merak edilen konular: gerekli belgeler, ret nedenleri, mülakat hazırlığı ve daha fazlası.", ["Blog"]) +
+                f'<section class="sec"><div class="wrap"><div class="grid g2">{cards}</div></div></section>' + band(p))
+    write("blog/", page("blog/", "Vize Rehberi ve Blog | getvisa365",
+        "Vize başvurusu rehberleri: Schengen, İngiltere ve Amerika vizesi için gerekli belgeler, ret nedenleri, banka hesabı ve mülakat ipuçları.",
+        blog_index, [crumbs_schema([("Ana Sayfa", ""), ("Blog", "blog/")])]))
+    urls.append(("blog/", "0.7"))
+    for b in POSTS:
+        slug = f"blog/{b['slug']}/"
+        def body(p, b=b, slug=slug):
+            fq = f'<h2>Sıkça sorulan sorular</h2>{faq_html(b["faq"])}' if b.get("faq") else ""
+            others = "".join(f'<li><a href="{p}blog/{o["slug"]}/">{o["h1"]}</a></li>' for o in POSTS if o is not b)
+            hero = phero(p, b["h1"], b["lead"], [f'<a href="{p}blog/">Blog</a>', b["h1"]])
+            hero = hero.replace("</p></div></section>", f'</p><p class="post-meta">Son güncelleme: {trdate(b["date"])} · {b["read"]} okuma</p></div></section>', 1)
+            return (hero + f'<section class="sec"><div class="wrap layout"><article class="prose">{b["body"](p, ctx)}{fq}<h2>Diğer rehberler</h2><ul>{others}</ul></article>{aside(p, slug, None)}</div></section>' + band(p))
+        art = {"@context":"https://schema.org","@type":"Article","headline":b["h1"],"description":b["desc"],
+               "datePublished":b["date"],"dateModified":b["date"],"inLanguage":"tr-TR",
+               "author":{"@type":"Organization","name":"getvisa365","url":DOMAIN+"/"},
+               "publisher":{"@id":DOMAIN+"/#firma"},"image":DOMAIN+"/assets/img/og-image.png",
+               "mainEntityOfPage":DOMAIN+"/"+slug}
+        sch = [art, crumbs_schema([("Ana Sayfa",""),("Blog","blog/"),(b["h1"], slug)])]
+        if b.get("faq"): sch.append(faq_schema(b["faq"]))
+        write(slug, page(slug, b["title"], b["desc"], body, sch))
+        urls.append((slug, "0.7"))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-        f'  <url><loc>{DOMAIN}/{s}</loc><lastmod>2026-12-10</lastmod><priority>{pr}</priority></url>\n' for s, pr in urls) + '</urlset>\n'
+        f'  <url><loc>{DOMAIN}/{s}</loc><lastmod>2026-12-16</lastmod><priority>{pr}</priority></url>\n' for s, pr in urls) + '</urlset>\n'
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
     print("built", len(urls), "pages")
