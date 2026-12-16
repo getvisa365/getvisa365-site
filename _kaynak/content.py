@@ -454,11 +454,13 @@ def kvkk_html(p, c):
 
 def cookie_html(p, c):
     return f'''
-<p><b>Son güncelleme:</b> 10.12.2026</p>
+<p><b>Son güncelleme:</b> 16.12.2026</p>
 <h2>Çerez nedir?</h2>
 <p>Çerezler, ziyaret ettiğiniz web sitelerinin tarayıcınıza kaydettiği küçük metin dosyalarıdır.</p>
 <h2>Sitemizde kullanılan çerezler</h2>
-<p>getvisa365.com, reklam veya kullanıcı takibi amaçlı çerez kullanmaz ve ziyaretçi davranışlarını izleyen bir analiz aracı içermez. Sitenin temel işlevleri için çerez gerekmemektedir.</p>
+<p>getvisa365.com, reklam veya kullanıcı takibi amaçlı çerez kullanmaz. Sitenin temel işlevleri için çerez gerekmemektedir.</p>
+<h2>Ziyaretçi istatistikleri</h2>
+<p>Sitemizin kaç kez ziyaret edildiğini ve hangi sayfaların okunduğunu anlamak için Cloudflare Web Analytics kullanıyoruz. Bu araç çerez kullanmaz, tarayıcınızda kalıcı bir tanımlayıcı saklamaz ve ziyaretçileri tek tek takip etmez; yalnızca sayfa görüntüleme sayısı, ziyaretin geldiği kaynak, cihaz türü ve ülke gibi toplu istatistikler üretir.</p>
 <h2>Üçüncü taraf içerikler</h2>
 <p>İletişim sayfamızdaki harita, yalnızca siz "Haritayı Göster" düğmesine tıkladığınızda Google Haritalar'dan yüklenir. Bu durumda Google, kendi politikaları doğrultusunda çerez kullanabilir. WhatsApp bağlantılarına tıkladığınızda WhatsApp'ın kendi gizlilik politikası geçerlidir.</p>
 <h2>Çerezleri yönetme</h2>

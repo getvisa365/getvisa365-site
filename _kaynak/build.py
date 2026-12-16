@@ -126,7 +126,8 @@ def footer(p):
   </div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/{WA}?text=Merhaba%2C%20vize%20ba%C5%9Fvurusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">{WA_SVG}</a>
-<script src="{p}assets/js/main.js?v=3" defer></script>'''
+<script src="{p}assets/js/main.js?v=3" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "8578ab94956a42eaa4a4c7b19147ad50"}}'></script><!-- End Cloudflare Web Analytics -->'''
 
 VISA_OPTIONS = ["İngiltere – Turistik / Ziyaret","İngiltere – İş / Ticari","İngiltere – Aile / Eş","İngiltere – Öğrenci",
                 "Amerika – B1/B2 Turistik / İş","Amerika – Öğrenci (F/J)","Amerika – Göçmen / Aile",
