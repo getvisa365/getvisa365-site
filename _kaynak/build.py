@@ -165,6 +165,17 @@ def org_schema():
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens": "09:00","closes": "18:00"}],
     }
 
+# Content-Security-Policy. The sha256 hash belongs to the inline Cloudflare
+# visitor-counter script in footer(); if that script changes, update the hash.
+CSP = ("default-src 'self'; "
+       "script-src 'self' 'sha256-sOxHAai9ip2FfW99hhuEB1snCyNnreMaGInMN7Hw41s=' https://static.cloudflareinsights.com; "
+       "connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; "
+       "style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data:; "
+       "font-src 'self'; "
+       "frame-src https://www.google.com https://maps.google.com; "
+       "object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
+
 def page(slug, title, desc, body, schemas=(), robots="index,follow"):
     depth = slug.count("/")
     p = "/" if slug == "404.html" else "../" * depth
@@ -174,6 +185,8 @@ def page(slug, title, desc, body, schemas=(), robots="index,follow"):
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
